@@ -3623,5 +3623,35 @@ class Payment extends Stancer\Tests\atoum
                         ->isTestedInstance
         ;
     }
+
+    public function test_getPaymentIntent()
+    {
+        Stancer\Config::getGlobal()->setVersion(Stancer\Enum\ApiVersion::VERSION_2);
+
+        $this
+            ->given($payment_intent = new Stancer\PaymentIntent())
+            ->if($this->newTestedInstance)
+            ->then
+                ->assert('Null as default')
+
+                    ->variable($this->testedInstance->getPaymentIntent())
+                        ->isNull
+
+                ->assert('Should throw an exception if setted')
+                        ->exception(function () use ($payment_intent) {
+                            $this->testedInstance->setPaymentIntent($payment_intent);
+                        })
+                        ->isInstanceOf(Stancer\Exceptions\BadMethodCallException::class)
+                        ->message
+                            ->isIdenticalTo('You are not allowed to modify "paymentIntent".')
+
+                ->assert('Get value')
+
+                    ->if($this->testedInstance->hydrate(['payment_intent' => $payment_intent]))
+                    ->then
+                        ->object($this->testedInstance->getPaymentIntent())
+                            ->isIdenticalTo($payment_intent)
+        ;
+    }
     //endregion
 }

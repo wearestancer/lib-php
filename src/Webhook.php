@@ -12,7 +12,7 @@ use Stancer\Traits\SearchTrait;
 /**
  * Representation of a Webhook.
  *
- * @method void check_hmac(string $signature, string $time, string $body)
+ * @method void check_hmac(string $signature, string $time, string $body) Check the hmac of the Event Request.
  * @method ?\DateTimeImmutable getCreated() Get creation date.
  * @method ?boolean getEnabled()
  * @method ?string getSecret() Get the secret to validate incoming events.

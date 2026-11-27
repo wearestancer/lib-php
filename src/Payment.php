@@ -28,6 +28,7 @@ use Stancer\Core\SearchObject;
  * @method ?string getMethod() Get payment method used.
  * @method Stancer\Payment\MethodsAllowed[] getMethodsAllowed() Get list of payment methods allowed for this payment.
  * @method ?string getOrderId() Get order identifier.
+ * @method ?\Stancer\PaymentIntent getPaymentIntent()
  * @method Stancer\Refund[] getRefunds() Get array of refund objects.
  * @method ?string getResponse() Get response of the bank processing.
  * @method ?string getResponseAuthor()
@@ -56,6 +57,7 @@ use Stancer\Core\SearchObject;
  * @method ?string get_method() Get payment method used.
  * @method Stancer\Payment\MethodsAllowed[] get_methods_allowed() Get list of payment methods allowed for this payment.
  * @method ?string get_order_id() Get order identifier.
+ * @method ?\Stancer\PaymentIntent get_payment_intent()
  * @method string get_payment_page_url(array<mixed> $params = [], boolean $force = false) Return the URL for
  *   Stancer payment page.
  * @method int get_refundable_amount() Return the refundable amount.
@@ -274,6 +276,10 @@ class Payment extends Stancer\Core\AbstractObject
                 'max' => 36,
             ],
             'type' => self::STRING,
+        ],
+        'paymentIntent' => [
+            'restricted' => true,
+            'type' => Stancer\PaymentIntent::class,
         ],
         'refunds' => [
             'desc' => 'Array of refund objects',
