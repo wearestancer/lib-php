@@ -31,7 +31,7 @@ trait SearchTrait
      *
      * @phpstan-param SearchFilters $terms
      *
-     * @return \Generator<static>
+     * @return \Generator<int,static>
      * @throws Stancer\Exceptions\InvalidSearchFilterException When `$terms` is invalid.
      * @throws Stancer\Exceptions\InvalidSearchCreationFilterException When `created` is invalid.
      * @throws Stancer\Exceptions\InvalidSearchCreationFilterException When `created` is a DatePeriod without end.

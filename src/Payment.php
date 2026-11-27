@@ -73,7 +73,7 @@ use Stancer\Core\SearchObject;
  * @method boolean is_not_error() Indicates if payment is not an error.
  * @method boolean is_not_success() Indicates if payment is not a success.
  * @method boolean is_success() Indicates if payment is a success.
- * @method static \Generator<static> list(SearchFilters $terms)
+ * @method static \Generator<int,static> list(SearchFilters $terms)
  * @method $this setBillingAddress(\Stancer\Address $billingAddress) Set the billing address links to the payment.
  * @method $this setCapture(boolean $capture) Set capture immediately the payment.
  * @method $this setCountry(string $country)

@@ -101,7 +101,7 @@ class Webhook extends Stancer\Core\AbstractObject
     /**
      * Get an Event object from an Event request.
      *
-     * @param string $body T+he raw request body
+     * @param string $body The raw request body
      *
      * @return Event An Event object from Event request
      */
