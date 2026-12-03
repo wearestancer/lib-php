@@ -105,6 +105,8 @@ class Refund extends Stancer\Tests\atoum
         ;
 
         $list = [
+            Stancer\Refund\Status::AWAITING_APPROVAL,
+            Stancer\Refund\Status::FAILED,
             Stancer\Refund\Status::NOT_HONORED,
             Stancer\Refund\Status::REFUND_SENT,
             Stancer\Refund\Status::REFUNDED,

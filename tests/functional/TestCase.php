@@ -64,7 +64,7 @@ class TestCase extends Stancer\Tests\atoum
             if ($e->getCode() == 401) {
                 $this->skip('You don\'t have permission, check your key and host');
             }
-        } catch (Stancer\Exceptions\HttpException) {
+        } catch (Stancer\Exceptions\HttpException $e) {
             $this->skip("The server cannot be contacted, check it's name or your certifications.");
         } catch (\Exception $e) {
             $this->skip('Contacting the server result in a ' . $e->getCode() . 'error, ' . $e->getMessage());

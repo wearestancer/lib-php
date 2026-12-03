@@ -131,6 +131,8 @@ use Stancer;
 #[Stancer\Core\Documentation\PropertyAlias('3DS', 'threeds')]
 #[Stancer\Core\Documentation\PropertyAlias('threeDS', 'threeds')]
 #[Stancer\Core\Documentation\PropertyAlias('paymentPageUrl', 'url')]
+#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
+
 class PaymentIntent extends Stancer\Core\AbstractObject
 {
     use Stancer\Traits\SearchTrait;
@@ -245,6 +247,10 @@ class PaymentIntent extends Stancer\Core\AbstractObject
         'threeds' => [
             'desc' => 'Ask for an authenticated payment',
             'type' => Stancer\ThreeDomainsSecure\Status::class,
+        ],
+        'uniqueId' => [
+            'desc' => 'A unique ID to identify a single payment intent',
+            'type' => self::STRING,
         ],
         'url' => [
             'desc' => 'Payment page URL',

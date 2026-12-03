@@ -149,6 +149,8 @@ use Stancer\Core\SearchObject;
  * @property-read boolean $is_not_success Alias for `Stancer\Payment::isNotSuccess()`.
  * @property-read boolean $is_success Alias for `Stancer\Payment::isSuccess()`.
  * @property-read ?string $method Payment method used.
+ * @property-read ?\Stancer\PaymentIntent $paymentIntent
+ * @property-read ?\Stancer\PaymentIntent $payment_intent
  * @property-read static $populateRefunds Alias for `Stancer\Payment::populateRefunds()`.
  * @property-read static $populate_refunds Alias for `Stancer\Payment::populateRefunds()`.
  * @property-read Stancer\Refund[] $refunds Array of refund objects.
@@ -158,7 +160,7 @@ use Stancer\Core\SearchObject;
  * @property-read string $uri Entity resource location.
  */
 #[Stancer\Core\Documentation\AddMethod('addRefunds', ['Stancer\\Refund $refund'], '$this', stan: true)]
-#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<static>')]
+#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
 #[Stancer\Core\Documentation\AddProperty(
     'auth',
     property: [
@@ -220,6 +222,7 @@ class Payment extends Stancer\Core\AbstractObject
         ],
         'country' => [
             'type' => self::STRING,
+            'desc' => 'The payment\'s country, only available in API V1',
         ],
         'currency' => [
             'changed' => [

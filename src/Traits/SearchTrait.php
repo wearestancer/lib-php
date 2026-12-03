@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Stancer\Traits;
 
-use DatePeriod;
 use DateTimeInterface;
-use Generator;
 use Stancer;
 use Stancer\Core\SearchObject;
 
@@ -157,7 +155,7 @@ trait SearchTrait
      * @phpstan-param class-string<Stancer\Core\AbstractObject> $class Base class.
      * @phpstan-param SearchFilters $terms
      *
-     * @return \Generator<static>
+     * @return \Generator<int,static>
      * @throws Stancer\Exceptions\InvalidSearchFilterException When `$terms` is invalid.
      * @throws Stancer\Exceptions\InvalidSearchFilterException When `$this->id" is empty.
      * @throws Stancer\Exceptions\InvalidSearchCreationFilterException When `created` is invalid.

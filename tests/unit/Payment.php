@@ -3637,7 +3637,7 @@ class Payment extends Stancer\Tests\atoum
                     ->variable($this->testedInstance->getPaymentIntent())
                         ->isNull
 
-                ->assert('Should throw an exception if setted')
+                ->assert('Should throw an exception if set')
                         ->exception(function () use ($payment_intent) {
                             $this->testedInstance->setPaymentIntent($payment_intent);
                         })

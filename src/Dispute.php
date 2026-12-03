@@ -69,6 +69,11 @@ class Dispute extends Stancer\Core\AbstractObject
             'restricted' => true,
             'type' => self::STRING,
         ],
+        'fee' => [
+            'desc' => 'The fee associated to this dispute',
+            'restricted' => true,
+            'type' => self::INTEGER,
+        ],
         'orderId' => [
             'desc' => 'The order_id you specified in your inital payment request',
             'restricted' => true,
@@ -84,9 +89,29 @@ class Dispute extends Stancer\Core\AbstractObject
             'restricted' => true,
             'type' => Stancer\Payment::class,
         ],
+        'paymentIntent' => [
+            'desc' => 'The related payment intent\'s identifier',
+            'restricted' => true,
+            'type' => Stancer\PaymentIntent::class,
+        ],
+        'payout' => [
+            'desc' => 'The related payout\'s identifier',
+            'restricted' => true,
+            'type' => Stancer\Payout::class,
+        ],
         'response' => [
             'desc' => 'The response code',
             'nullable' => false,
+            'restricted' => true,
+            'type' => self::STRING,
+        ],
+        'status' => [
+            'desc' => 'The status of the dispute',
+            'restricted' => true,
+            'type' => Stancer\Dispute\Status::class,
+        ],
+        'type' => [
+            'desc' => 'The detailed type of the dispute',
             'restricted' => true,
             'type' => self::STRING,
         ],
