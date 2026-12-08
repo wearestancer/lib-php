@@ -32,6 +32,7 @@ use Stancer;
  * @method ?\Stancer\PaymentIntent\Status getStatus() Get status of the intent.
  * @method ?\Stancer\ThreeDomainsSecure\Status getThreeDS() Get ask for an authenticated payment.
  * @method ?\Stancer\ThreeDomainsSecure\Status getThreeds() Get ask for an authenticated payment.
+ * @method ?string getUniqueId() Get A unique ID to identify a single payment intent.
  * @method ?string getUrl() Get payment page URL.
  * @method ?\Stancer\ThreeDomainsSecure\Status get_3ds() Get ask for an authenticated payment.
  * @method ?integer get_amount() Get intent amount.
@@ -58,8 +59,10 @@ use Stancer;
  * @method ?\Stancer\PaymentIntent\Status get_status() Get status of the intent.
  * @method ?\Stancer\ThreeDomainsSecure\Status get_three_ds() Get ask for an authenticated payment.
  * @method ?\Stancer\ThreeDomainsSecure\Status get_threeds() Get ask for an authenticated payment.
+ * @method ?string get_unique_id() Get A unique ID to identify a single payment intent.
  * @method string get_uri() Get entity resource location.
  * @method ?string get_url() Get payment page URL.
+ * @method static \Generator<int,static> list(SearchFilters $terms)
  * @method \Generator list_payments(array<mixed> $terms) List payment associated to the payment intent.
  * @method $this set3DS(\Stancer\ThreeDomainsSecure\Status $3DS) Set ask for an authenticated payment.
  * @method $this setBillingAddress(\Stancer\Address $billingAddress) Set billing address.
@@ -72,6 +75,7 @@ use Stancer;
  * @method $this setShippingAddress(\Stancer\Address $shippingAddress) Set shipping Address.
  * @method $this setThreeDS(\Stancer\ThreeDomainsSecure\Status $threeDS) Set ask for an authenticated payment.
  * @method $this setThreeds(\Stancer\ThreeDomainsSecure\Status $threeds) Set ask for an authenticated payment.
+ * @method $this setUniqueId(string $uniqueId) Set A unique ID to identify a single payment intent.
  * @method $this set_3ds(\Stancer\ThreeDomainsSecure\Status $3ds) Set ask for an authenticated payment.
  * @method $this set_amount(integer $amount) Set intent amount.
  * @method $this set_billing_address(\Stancer\Address $billing_address) Set billing address.
@@ -89,6 +93,7 @@ use Stancer;
  * @method $this set_shipping_address(\Stancer\Address $shipping_address) Set shipping Address.
  * @method $this set_three_ds(\Stancer\ThreeDomainsSecure\Status $three_ds) Set ask for an authenticated payment.
  * @method $this set_threeds(\Stancer\ThreeDomainsSecure\Status $threeds) Set ask for an authenticated payment.
+ * @method $this set_unique_id(string $unique_id) Set A unique ID to identify a single payment intent.
  *
  * @property ?\Stancer\ThreeDomainsSecure\Status $3DS Ask for an authenticated payment.
  * @property ?\Stancer\ThreeDomainsSecure\Status $3ds Ask for an authenticated payment.
@@ -113,6 +118,8 @@ use Stancer;
  * @property ?\Stancer\ThreeDomainsSecure\Status $threeDS Ask for an authenticated payment.
  * @property ?\Stancer\ThreeDomainsSecure\Status $three_ds Ask for an authenticated payment.
  * @property ?\Stancer\ThreeDomainsSecure\Status $threeds Ask for an authenticated payment.
+ * @property ?string $uniqueId A unique ID to identify a single payment intent.
+ * @property ?string $unique_id A unique ID to identify a single payment intent.
  *
  * @property-read ?\DateTimeImmutable $created Creation date.
  * @property-read ?\DateTimeImmutable $createdAt Creation date.

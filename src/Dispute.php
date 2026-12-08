@@ -12,9 +12,14 @@ use Stancer;
  * @method integer getAmount() Get the disputed amount.
  * @method ?\DateTimeImmutable getCreated() Get creation date.
  * @method string getCurrency() Get the currency of the disputed amount.
+ * @method ?integer getFee() Get the fee associated to this dispute.
  * @method ?string getOrderId() Get the order_id you specified in your inital payment request.
  * @method \Stancer\Payment getPayment() Get the related payment's identifier.
+ * @method ?\Stancer\PaymentIntent getPaymentIntent() Get the related payment intent's identifier.
+ * @method ?\Stancer\Payout getPayout() Get the related payout's identifier.
  * @method string getResponse() Get the response code.
+ * @method ?\Stancer\Dispute\Status getStatus() Get the status of the dispute.
+ * @method ?string getType() Get the detailed type of the dispute.
  * @method integer get_amount() Get the disputed amount.
  * @method ?\DateTimeImmutable get_created() Get creation date.
  * @method ?\DateTimeImmutable get_created_at() Get creation date.
@@ -22,10 +27,15 @@ use Stancer;
  * @method string get_currency() Get the currency of the disputed amount.
  * @method string get_endpoint() Get API endpoint.
  * @method string get_entity_name() Get entity name.
+ * @method ?integer get_fee() Get the fee associated to this dispute.
  * @method ?string get_id() Get object ID.
  * @method ?string get_order_id() Get the order_id you specified in your inital payment request.
  * @method \Stancer\Payment get_payment() Get the related payment's identifier.
+ * @method ?\Stancer\PaymentIntent get_payment_intent() Get the related payment intent's identifier.
+ * @method ?\Stancer\Payout get_payout() Get the related payout's identifier.
  * @method string get_response() Get the response code.
+ * @method ?\Stancer\Dispute\Status get_status() Get the status of the dispute.
+ * @method ?string get_type() Get the detailed type of the dispute.
  * @method string get_uri() Get entity resource location.
  *
  * @property-read integer $amount The disputed amount.
@@ -38,11 +48,17 @@ use Stancer;
  * @property-read string $endpoint API endpoint.
  * @property-read string $entityName Entity name.
  * @property-read string $entity_name Entity name.
+ * @property-read ?integer $fee The fee associated to this dispute.
  * @property-read ?string $id Object ID.
  * @property-read ?string $orderId The order_id you specified in your inital payment request.
  * @property-read ?string $order_id The order_id you specified in your inital payment request.
  * @property-read \Stancer\Payment $payment The related payment's identifier.
+ * @property-read ?\Stancer\PaymentIntent $paymentIntent The related payment intent's identifier.
+ * @property-read ?\Stancer\PaymentIntent $payment_intent The related payment intent's identifier.
+ * @property-read ?\Stancer\Payout $payout The related payout's identifier.
  * @property-read string $response The response code.
+ * @property-read ?\Stancer\Dispute\Status $status The status of the dispute.
+ * @property-read ?string $type The detailed type of the dispute.
  * @property-read string $uri Entity resource location.
  */
 class Dispute extends Stancer\Core\AbstractObject

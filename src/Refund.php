@@ -15,6 +15,7 @@ use Stancer;
  * @method ?\DateTimeImmutable getDateBank() Get delivery date of the funds by the bank.
  * @method ?\DateTimeImmutable getDateRefund() Get date when the API sent the refund request to the bank.
  * @method \Stancer\Payment getPayment() Get refunded payment identifier.
+ * @method ?\Stancer\PaymentIntent getPaymentIntent()
  * @method ?\Stancer\Refund\Status getStatus() Get refund status.
  * @method integer get_amount() Get amount to refund.
  * @method ?\DateTimeImmutable get_created() Get creation date.
@@ -27,6 +28,7 @@ use Stancer;
  * @method string get_entity_name() Get entity name.
  * @method ?string get_id() Get object ID.
  * @method \Stancer\Payment get_payment() Get refunded payment identifier.
+ * @method ?\Stancer\PaymentIntent get_payment_intent()
  * @method ?\Stancer\Refund\Status get_status() Get refund status.
  * @method string get_uri() Get entity resource location.
  * @method boolean is_modified() Indicate if the current object is modified.
@@ -52,6 +54,8 @@ use Stancer;
  * @property-read boolean $isModified Alias for `Stancer\Refund::isModified()`.
  * @property-read boolean $is_modified Alias for `Stancer\Refund::isModified()`.
  * @property-read \Stancer\Payment $payment Refunded payment identifier.
+ * @property-read ?\Stancer\PaymentIntent $paymentIntent
+ * @property-read ?\Stancer\PaymentIntent $payment_intent
  * @property-read ?\Stancer\Refund\Status $status Refund status.
  * @property-read string $uri Entity resource location.
  */
@@ -101,6 +105,11 @@ class Refund extends Stancer\Core\AbstractObject
             'nullable' => false,
             'restricted' => true,
             'type' => Stancer\Payment::class,
+        ],
+        'paymentIntent' => [
+            'exportable' => true,
+            'restricted' => true,
+            'type' => Stancer\PaymentIntent::class,
         ],
         'status' => [
             'desc' => 'Refund status',

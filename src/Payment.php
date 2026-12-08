@@ -18,7 +18,7 @@ use Stancer\Core\SearchObject;
  * @method ?\Stancer\Address getBillingAddress() Get the billing address links to the payment.
  * @method ?boolean getCapture() Get capture immediately the payment.
  * @method ?\Stancer\Card getCard() Get card object.
- * @method ?string getCountry()
+ * @method ?string getCountry() Get the payment's country, only available in API V1.
  * @method ?\DateTimeImmutable getCreated() Get creation date.
  * @method ?\Stancer\Currency getCurrency() Get processed currency.
  * @method ?\Stancer\Customer getCustomer() Get customer object.
@@ -42,7 +42,7 @@ use Stancer\Core\SearchObject;
  * @method ?\Stancer\Address get_billing_address() Get the billing address links to the payment.
  * @method ?boolean get_capture() Get capture immediately the payment.
  * @method ?\Stancer\Card get_card() Get card object.
- * @method ?string get_country()
+ * @method ?string get_country() Get the payment's country, only available in API V1.
  * @method ?\DateTimeImmutable get_created() Get creation date.
  * @method ?\DateTimeImmutable get_created_at() Get creation date.
  * @method ?\DateTimeImmutable get_creation_date() Get creation date.
@@ -78,7 +78,7 @@ use Stancer\Core\SearchObject;
  * @method static \Generator<int,static> list(SearchFilters $terms)
  * @method $this setBillingAddress(\Stancer\Address $billingAddress) Set the billing address links to the payment.
  * @method $this setCapture(boolean $capture) Set capture immediately the payment.
- * @method $this setCountry(string $country)
+ * @method $this setCountry(string $country) Set the payment's country, only available in API V1.
  * @method $this setCustomer(\Stancer\Customer $customer) Set customer object.
  * @method $this setDescription(string $description) Set payment description.
  * @method $this setDevice(\Stancer\Device $device) Set customer's device object.
@@ -90,7 +90,7 @@ use Stancer\Core\SearchObject;
  * @method $this set_billing_address(\Stancer\Address $billing_address) Set the billing address links to the payment.
  * @method $this set_capture(boolean $capture) Set capture immediately the payment.
  * @method $this set_card(\Stancer\Card $card) Set card object.
- * @method $this set_country(string $country)
+ * @method $this set_country(string $country) Set the payment's country, only available in API V1.
  * @method $this set_currency(\Stancer\Currency $currency) Set processed currency.
  * @method $this set_customer(\Stancer\Customer $customer) Set customer object.
  * @method $this set_description(string $description) Set payment description.
@@ -112,7 +112,7 @@ use Stancer\Core\SearchObject;
  * @property ?\Stancer\Address $billing_address The billing address links to the payment.
  * @property ?boolean $capture Capture immediately the payment.
  * @property ?\Stancer\Card $card Card object.
- * @property ?string $country
+ * @property ?string $country The payment's country, only available in API V1.
  * @property ?\Stancer\Currency $currency Processed currency.
  * @property ?\Stancer\Customer $customer Customer object.
  * @property ?string $description Payment description.
