@@ -139,7 +139,6 @@ use Stancer;
 #[Stancer\Core\Documentation\PropertyAlias('threeDS', 'threeds')]
 #[Stancer\Core\Documentation\PropertyAlias('paymentPageUrl', 'url')]
 #[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
-
 class PaymentIntent extends Stancer\Core\AbstractObject
 {
     use Stancer\Traits\SearchTrait;

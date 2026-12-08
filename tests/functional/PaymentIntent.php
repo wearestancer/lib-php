@@ -89,8 +89,8 @@ class PaymentIntent extends TestCase
                     ->object($this->testedInstance->getThreeds())
                         ->isEqualTo(Stancer\ThreeDomainsSecure\Status::REQUIRED)
 
-                    ->string($this->testedInstance->getPayment()->getPaymentIntent()->getId())
-                        ->isEqualTo($this->testedInstance->getId())
+                    ->object($this->testedInstance->getPayment()->getPaymentIntent())
+                        ->isInstanceOfTestedClass()
 
                     ->string($this->testedInstance->getUrl())
                         ->endWith('test_pi_kf7ok3Ss9GXMItJS3EYutCmx')

@@ -52,7 +52,6 @@ use Stancer\Traits\SearchTrait;
  * @property-read string $uri Entity resource location.
  */
 #[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
-
 class Webhook extends Stancer\Core\AbstractObject
 {
     use SearchTrait;
