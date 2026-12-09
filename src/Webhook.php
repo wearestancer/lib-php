@@ -12,7 +12,7 @@ use Stancer\Traits\SearchTrait;
 /**
  * Representation of a Webhook.
  *
- * @method void check_hmac(string $signature, string $time, string $body)
+ * @method void check_hmac(string $signature, string $time, string $body) Check the hmac of the Event Request.
  * @method ?\DateTimeImmutable getCreated() Get creation date.
  * @method ?boolean getEnabled()
  * @method ?string getSecret() Get the secret to validate incoming events.
@@ -23,16 +23,17 @@ use Stancer\Traits\SearchTrait;
  * @method ?boolean get_enabled()
  * @method string get_endpoint() Get API endpoint.
  * @method string get_entity_name() Get entity name.
- * @method Stancer\Event get_event(string $body)
+ * @method Stancer\Event get_event(string $body) Get an Event object from an Event request.
  * @method ?string get_id() Get object ID.
  * @method ?string get_secret() Get the secret to validate incoming events.
  * @method string get_uri() Get entity resource location.
  * @method ?string get_url() Get url endpoint for the webhook.
+ * @method static \Generator<int,static> list(SearchFilters $terms)
  * @method $this setEnabled(boolean $enabled)
  * @method $this setUrl(string $url) Set url endpoint for the webhook.
  * @method $this set_enabled(boolean $enabled)
  * @method $this set_url(string $url) Set url endpoint for the webhook.
- * @method void verify_body(string $body, string $stancer_signature, \DateTimeImmutable $now, \DateInterval $delta)
+ * @method void verify_body(string $body, string $stancer_signature, \DateTimeImmutable $now, \DateInterval $delta) Verify the body and stancer signature of an Event.
  * @method void verify_request(\Psr\Http\Message\MessageInterface $message, \DateTimeImmutable $now = null, \DateInterval $delta = null) Verify that an event request (PSR object) is correctly formed.
  *
  * @property ?boolean $enabled
@@ -50,6 +51,7 @@ use Stancer\Traits\SearchTrait;
  * @property-read ?string $secret The secret to validate incoming events.
  * @property-read string $uri Entity resource location.
  */
+#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
 class Webhook extends Stancer\Core\AbstractObject
 {
     use SearchTrait;
@@ -101,7 +103,7 @@ class Webhook extends Stancer\Core\AbstractObject
     /**
      * Get an Event object from an Event request.
      *
-     * @param string $body T+he raw request body
+     * @param string $body The raw request body
      *
      * @return Event An Event object from Event request
      */

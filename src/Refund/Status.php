@@ -14,4 +14,6 @@ enum Status: string
     case REFUND_SENT = 'refund_sent';
     case REFUNDED = 'refunded';
     case TO_REFUND = 'to_refund';
+    case FAILED = 'failed';
+    case AWAITING_APPROVAL = 'awaiting_approval';
 }

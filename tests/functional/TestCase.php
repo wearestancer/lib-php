@@ -46,7 +46,7 @@ class TestCase extends Stancer\Tests\atoum
 
         // We had a check to run test only if we can contact the server.
         $this->config
-            ->setKeys([$env['API_KEY'], getenv('API_PUBLIC_KEY', '')])
+            ->setKeys([$env['API_KEY'], getenv('API_PUBLIC_KEY') ?: ''])
             ->setHost($env['API_HOST'])
             ->setVersion($version ?? $envVersion)
         ;
@@ -64,7 +64,7 @@ class TestCase extends Stancer\Tests\atoum
             if ($e->getCode() == 401) {
                 $this->skip('You don\'t have permission, check your key and host');
             }
-        } catch (Stancer\Exceptions\HttpException) {
+        } catch (Stancer\Exceptions\HttpException $e) {
             $this->skip("The server cannot be contacted, check it's name or your certifications.");
         } catch (\Exception $e) {
             $this->skip('Contacting the server result in a ' . $e->getCode() . 'error, ' . $e->getMessage());
