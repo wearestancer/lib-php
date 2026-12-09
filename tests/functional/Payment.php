@@ -23,7 +23,7 @@ class Payment extends TestCase
     public function beforeTestMethod($testMethod, ?Stancer\Enum\ApiVersion $version = null)
     {
         if ($testMethod === 'testList' && !$this->order) {
-            $this->order = uniqid();
+            $this->order = uniqid('', true);
         }
 
         return parent::beforeTestMethod($testMethod);

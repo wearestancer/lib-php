@@ -2297,6 +2297,47 @@ class PaymentIntent extends Stancer\Tests\atoum
     }
 
     /**
+     * @tags AbstractObject AliasTrait PaymentIntent
+     */
+    public function testUniqueId()
+    {
+        $this
+            ->if($uniqueId = uniqid())
+            ->then
+                ->assert('Null as default')
+                    ->variable($this->newTestedInstance->getUniqueId())
+                        ->isNull
+
+                ->assert('Update value')
+                    ->object($this->testedInstance->setUniqueId($uniqueId))
+                        ->isTestedInstance
+
+                    ->string($this->testedInstance->getUniqueId())
+                        ->isIdenticalTo($uniqueId)
+
+                ->assert('Aliases')
+                    ->variable($this->newTestedInstance->get_unique_id())
+                        ->isNull
+                    ->object($this->testedInstance->set_unique_id($uniqueId))
+                        ->isTestedInstance
+                    ->string($this->testedInstance->get_unique_id())
+                        ->isIdenticalTo($uniqueId)
+
+                    ->variable($this->newTestedInstance->uniqueId)
+                        ->isNull
+                    ->given($this->testedInstance->uniqueId = $uniqueId)
+                    ->string($this->testedInstance->uniqueId)
+                        ->isIdenticalTo($uniqueId)
+
+                    ->variable($this->newTestedInstance->unique_id)
+                        ->isNull
+                    ->given($this->testedInstance->unique_id = $uniqueId)
+                    ->string($this->testedInstance->unique_id)
+                        ->isIdenticalTo($uniqueId)
+        ;
+    }
+
+    /**
      * @tags AbstractObject AliasTrait PaymentIntent Sepa
      */
     public function testUrl()

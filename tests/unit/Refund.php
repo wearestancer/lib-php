@@ -87,6 +87,33 @@ class Refund extends Stancer\Tests\atoum
     /**
      * @tags AbstractObject AliasTrait Refund
      */
+    public function testGetPaymentIntent()
+    {
+        $this
+            ->if(Stancer\Config::getGlobal()->setVersion(Stancer\Enum\ApiVersion::VERSION_2))
+            ->and($this->newTestedInstance)
+            ->and($payment_intent = new Stancer\PaymentIntent())
+            ->then
+                ->variable($this->testedInstance->getPaymentIntent())
+                    ->isNull
+
+                ->exception(function () use ($payment_intent) {
+                    $this->testedInstance->setPaymentIntent($payment_intent);
+                })
+                    ->isInstanceOf(Stancer\Exceptions\BadMethodCallException::class)
+                    ->message
+                        ->isIdenticalTo('You are not allowed to modify "paymentIntent".')
+
+            ->if($this->testedInstance->hydrate(['payment_intent' => $payment_intent]))
+            ->then
+                ->object($this->testedInstance->getPaymentIntent())
+                    ->isIdenticalTo($payment_intent)
+        ;
+    }
+
+    /**
+     * @tags AbstractObject AliasTrait Refund
+     */
     public function testGetStatus()
     {
         $this
@@ -105,6 +132,8 @@ class Refund extends Stancer\Tests\atoum
         ;
 
         $list = [
+            Stancer\Refund\Status::AWAITING_APPROVAL,
+            Stancer\Refund\Status::FAILED,
             Stancer\Refund\Status::NOT_HONORED,
             Stancer\Refund\Status::REFUND_SENT,
             Stancer\Refund\Status::REFUNDED,

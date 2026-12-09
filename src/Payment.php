@@ -18,7 +18,7 @@ use Stancer\Core\SearchObject;
  * @method ?\Stancer\Address getBillingAddress() Get the billing address links to the payment.
  * @method ?boolean getCapture() Get capture immediately the payment.
  * @method ?\Stancer\Card getCard() Get card object.
- * @method ?string getCountry()
+ * @method ?string getCountry() Get the payment's country, only available in API V1.
  * @method ?\DateTimeImmutable getCreated() Get creation date.
  * @method ?\Stancer\Currency getCurrency() Get processed currency.
  * @method ?\Stancer\Customer getCustomer() Get customer object.
@@ -28,6 +28,7 @@ use Stancer\Core\SearchObject;
  * @method ?string getMethod() Get payment method used.
  * @method Stancer\Payment\MethodsAllowed[] getMethodsAllowed() Get list of payment methods allowed for this payment.
  * @method ?string getOrderId() Get order identifier.
+ * @method ?\Stancer\PaymentIntent getPaymentIntent()
  * @method Stancer\Refund[] getRefunds() Get array of refund objects.
  * @method ?string getResponse() Get response of the bank processing.
  * @method ?string getResponseAuthor()
@@ -41,7 +42,7 @@ use Stancer\Core\SearchObject;
  * @method ?\Stancer\Address get_billing_address() Get the billing address links to the payment.
  * @method ?boolean get_capture() Get capture immediately the payment.
  * @method ?\Stancer\Card get_card() Get card object.
- * @method ?string get_country()
+ * @method ?string get_country() Get the payment's country, only available in API V1.
  * @method ?\DateTimeImmutable get_created() Get creation date.
  * @method ?\DateTimeImmutable get_created_at() Get creation date.
  * @method ?\DateTimeImmutable get_creation_date() Get creation date.
@@ -56,6 +57,7 @@ use Stancer\Core\SearchObject;
  * @method ?string get_method() Get payment method used.
  * @method Stancer\Payment\MethodsAllowed[] get_methods_allowed() Get list of payment methods allowed for this payment.
  * @method ?string get_order_id() Get order identifier.
+ * @method ?\Stancer\PaymentIntent get_payment_intent()
  * @method string get_payment_page_url(array<mixed> $params = [], boolean $force = false) Return the URL for
  *   Stancer payment page.
  * @method int get_refundable_amount() Return the refundable amount.
@@ -73,10 +75,10 @@ use Stancer\Core\SearchObject;
  * @method boolean is_not_error() Indicates if payment is not an error.
  * @method boolean is_not_success() Indicates if payment is not a success.
  * @method boolean is_success() Indicates if payment is a success.
- * @method static \Generator<static> list(SearchFilters $terms)
+ * @method static \Generator<int,static> list(SearchFilters $terms)
  * @method $this setBillingAddress(\Stancer\Address $billingAddress) Set the billing address links to the payment.
  * @method $this setCapture(boolean $capture) Set capture immediately the payment.
- * @method $this setCountry(string $country)
+ * @method $this setCountry(string $country) Set the payment's country, only available in API V1.
  * @method $this setCustomer(\Stancer\Customer $customer) Set customer object.
  * @method $this setDescription(string $description) Set payment description.
  * @method $this setDevice(\Stancer\Device $device) Set customer's device object.
@@ -88,7 +90,7 @@ use Stancer\Core\SearchObject;
  * @method $this set_billing_address(\Stancer\Address $billing_address) Set the billing address links to the payment.
  * @method $this set_capture(boolean $capture) Set capture immediately the payment.
  * @method $this set_card(\Stancer\Card $card) Set card object.
- * @method $this set_country(string $country)
+ * @method $this set_country(string $country) Set the payment's country, only available in API V1.
  * @method $this set_currency(\Stancer\Currency $currency) Set processed currency.
  * @method $this set_customer(\Stancer\Customer $customer) Set customer object.
  * @method $this set_description(string $description) Set payment description.
@@ -110,7 +112,7 @@ use Stancer\Core\SearchObject;
  * @property ?\Stancer\Address $billing_address The billing address links to the payment.
  * @property ?boolean $capture Capture immediately the payment.
  * @property ?\Stancer\Card $card Card object.
- * @property ?string $country
+ * @property ?string $country The payment's country, only available in API V1.
  * @property ?\Stancer\Currency $currency Processed currency.
  * @property ?\Stancer\Customer $customer Customer object.
  * @property ?string $description Payment description.
@@ -147,6 +149,8 @@ use Stancer\Core\SearchObject;
  * @property-read boolean $is_not_success Alias for `Stancer\Payment::isNotSuccess()`.
  * @property-read boolean $is_success Alias for `Stancer\Payment::isSuccess()`.
  * @property-read ?string $method Payment method used.
+ * @property-read ?\Stancer\PaymentIntent $paymentIntent
+ * @property-read ?\Stancer\PaymentIntent $payment_intent
  * @property-read static $populateRefunds Alias for `Stancer\Payment::populateRefunds()`.
  * @property-read static $populate_refunds Alias for `Stancer\Payment::populateRefunds()`.
  * @property-read Stancer\Refund[] $refunds Array of refund objects.
@@ -156,7 +160,7 @@ use Stancer\Core\SearchObject;
  * @property-read string $uri Entity resource location.
  */
 #[Stancer\Core\Documentation\AddMethod('addRefunds', ['Stancer\\Refund $refund'], '$this', stan: true)]
-#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<static>')]
+#[Stancer\Core\Documentation\AddMethod('list', ['SearchFilters $terms'], 'static \\Generator<int,static>')]
 #[Stancer\Core\Documentation\AddProperty(
     'auth',
     property: [
@@ -218,6 +222,7 @@ class Payment extends Stancer\Core\AbstractObject
         ],
         'country' => [
             'type' => self::STRING,
+            'desc' => 'The payment\'s country, only available in API V1',
         ],
         'currency' => [
             'changed' => [
@@ -274,6 +279,10 @@ class Payment extends Stancer\Core\AbstractObject
                 'max' => 36,
             ],
             'type' => self::STRING,
+        ],
+        'paymentIntent' => [
+            'restricted' => true,
+            'type' => Stancer\PaymentIntent::class,
         ],
         'refunds' => [
             'desc' => 'Array of refund objects',
